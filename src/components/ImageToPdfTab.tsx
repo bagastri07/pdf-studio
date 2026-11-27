@@ -28,9 +28,15 @@ interface ManagedImage extends ImageInputItem {
 
 interface ImageToPdfTabProps {
   onSendToCompress: (file: File) => void;
+  incomingFiles?: File[] | null;
+  onConsumeIncomingFiles?: () => void;
 }
 
-export function ImageToPdfTab({ onSendToCompress }: ImageToPdfTabProps) {
+export function ImageToPdfTab({
+  onSendToCompress,
+  incomingFiles,
+  onConsumeIncomingFiles,
+}: ImageToPdfTabProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [images, setImages] = useState<ManagedImage[]>([]);
@@ -85,6 +91,13 @@ export function ImageToPdfTab({ onSendToCompress }: ImageToPdfTabProps) {
 
     setImages((prev) => [...prev, ...nextItems]);
   };
+
+  useEffect(() => {
+    if (incomingFiles && incomingFiles.length > 0) {
+      addFiles(incomingFiles);
+      onConsumeIncomingFiles?.();
+    }
+  }, [incomingFiles, onConsumeIncomingFiles]);
 
   const rotateImage = (id: string) => {
     setResult(null);

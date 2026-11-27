@@ -65,6 +65,16 @@ export function parsePageRanges(input: string, maxPages: number): number[] {
   return indices;
 }
 
+export function sanitizeFilename(name: string, fallback: string, extension: string): string {
+  const ext = extension.startsWith('.') ? extension : `.${extension}`;
+  const cleaned = name
+    .trim()
+    .replace(/[<>:"/\\|?*\u0000-\u001F]/g, '-')
+    .replace(/\s+/g, ' ');
+  const base = cleaned || fallback;
+  return base.toLowerCase().endsWith(ext.toLowerCase()) ? base : `${stripExtension(base)}${ext}`;
+}
+
 export function sanitizePdfFilename(name: string, fallback: string): string {
   const cleaned = name
     .trim()

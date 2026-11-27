@@ -1,22 +1,33 @@
 import { useCallback, useState } from 'react';
-import { FileImage, FileText, Layers, Minimize2, ShieldCheck } from 'lucide-react';
+import { FileImage, FileText, ImageDown, Layers, Minimize2, ShieldCheck } from 'lucide-react';
 import { CompressPdfTab } from './components/CompressPdfTab';
+import { CompressImageTab } from './components/CompressImageTab';
 import { ImageToPdfTab } from './components/ImageToPdfTab';
 import { MergePdfTab } from './components/MergePdfTab';
 
-type ToolTab = 'compress' | 'image-to-pdf' | 'merge';
+type ToolTab = 'compress-pdf' | 'compress-image' | 'image-to-pdf' | 'merge';
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<ToolTab>('compress');
-  const [pendingCompressFile, setPendingCompressFile] = useState<File | null>(null);
+  const [activeTab, setActiveTab] = useState<ToolTab>('compress-pdf');
+  const [pendingCompressPdf, setPendingCompressPdf] = useState<File | null>(null);
+  const [pendingPdfImages, setPendingPdfImages] = useState<File[] | null>(null);
 
-  const handleSendToCompress = useCallback((file: File) => {
-    setPendingCompressFile(file);
-    setActiveTab('compress');
+  const handleSendToCompressPdf = useCallback((file: File) => {
+    setPendingCompressPdf(file);
+    setActiveTab('compress-pdf');
   }, []);
 
-  const handleConsumeIncomingFile = useCallback(() => {
-    setPendingCompressFile(null);
+  const handleConsumeIncomingPdf = useCallback(() => {
+    setPendingCompressPdf(null);
+  }, []);
+
+  const handleSendToImageToPdf = useCallback((files: File[]) => {
+    setPendingPdfImages(files);
+    setActiveTab('image-to-pdf');
+  }, []);
+
+  const handleConsumeIncomingImages = useCallback(() => {
+    setPendingPdfImages(null);
   }, []);
 
   return (
@@ -29,7 +40,9 @@ export function App() {
             </div>
             <div>
               <h1 className="brand-title">PDF Studio</h1>
-              <p className="brand-subtitle">Kompres Target Ukuran · Gambar ke PDF · Gabung PDF</p>
+              <p className="brand-subtitle">
+                Kompres PDF · Kompres Gambar · Gambar ke PDF · Gabung PDF
+              </p>
             </div>
           </div>
 
@@ -41,16 +54,28 @@ export function App() {
       </header>
 
       <main className="app-main">
-        <nav className="tabs-nav" aria-label="Pilih alat PDF">
+        <nav className="tabs-nav" aria-label="Pilih alat PDF dan Gambar">
           <button
             type="button"
-            className={`tab-btn ${activeTab === 'compress' ? 'active' : ''}`}
-            onClick={() => setActiveTab('compress')}
+            className={`tab-btn ${activeTab === 'compress-pdf' ? 'active' : ''}`}
+            onClick={() => setActiveTab('compress-pdf')}
           >
             <Minimize2 size={20} />
             <span className="tab-meta">
               <span>Kompres PDF</span>
-              <span className="tab-desc">Atur target ukuran KB/MB</span>
+              <span className="tab-desc">Target ukuran KB/MB</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className={`tab-btn ${activeTab === 'compress-image' ? 'active' : ''}`}
+            onClick={() => setActiveTab('compress-image')}
+          >
+            <ImageDown size={20} />
+            <span className="tab-meta">
+              <span>Kompres Gambar</span>
+              <span className="tab-desc">Target ukuran KB/MB</span>
             </span>
           </button>
 
@@ -74,22 +99,29 @@ export function App() {
             <Layers size={20} />
             <span className="tab-meta">
               <span>Gabung PDF</span>
-              <span className="tab-desc">Satukan banyak file PDF</span>
+              <span className="tab-desc">Satukan banyak PDF</span>
             </span>
           </button>
         </nav>
 
-        <div hidden={activeTab !== 'compress'}>
+        <div hidden={activeTab !== 'compress-pdf'}>
           <CompressPdfTab
-            incomingFile={pendingCompressFile}
-            onConsumeIncomingFile={handleConsumeIncomingFile}
+            incomingFile={pendingCompressPdf}
+            onConsumeIncomingFile={handleConsumeIncomingPdf}
           />
         </div>
+        <div hidden={activeTab !== 'compress-image'}>
+          <CompressImageTab onSendToImageToPdf={handleSendToImageToPdf} />
+        </div>
         <div hidden={activeTab !== 'image-to-pdf'}>
-          <ImageToPdfTab onSendToCompress={handleSendToCompress} />
+          <ImageToPdfTab
+            onSendToCompress={handleSendToCompressPdf}
+            incomingFiles={pendingPdfImages}
+            onConsumeIncomingFiles={handleConsumeIncomingImages}
+          />
         </div>
         <div hidden={activeTab !== 'merge'}>
-          <MergePdfTab onSendToCompress={handleSendToCompress} />
+          <MergePdfTab onSendToCompress={handleSendToCompressPdf} />
         </div>
       </main>
 

@@ -147,8 +147,8 @@ button:disabled {
 /* Tool Tabs */
 .tabs-nav {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -846,6 +846,73 @@ button:disabled {
   color: var(--text);
 }
 
+/* Image Compression List & Preview */
+.compress-img-list,
+.batch-result-list {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.compress-img-item,
+.batch-result-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.batch-result-row {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.compress-img-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  flex-shrink: 0;
+}
+
+.img-result-preview {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.img-result-preview img {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.img-result-meta {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  min-width: 0;
+  word-break: break-word;
+}
+
+.img-result-meta strong {
+  color: var(--text);
+}
+
 /* Footer */
 .app-footer {
   text-align: center;
@@ -855,17 +922,29 @@ button:disabled {
 }
 
 /* Responsive */
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .tabs-nav {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
+}
 
+@media (max-width: 720px) {
   .form-grid {
     grid-template-columns: 1fr;
   }
 
   .result-stats {
     grid-template-columns: 1fr;
+  }
+
+  .img-result-preview {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .img-result-preview img {
+    width: 100%;
+    height: 180px;
   }
 
   .merge-item {
@@ -878,5 +957,11 @@ button:disabled {
 
   .panel-card {
     padding: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .tabs-nav {
+    grid-template-columns: 1fr;
   }
 }
