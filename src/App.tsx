@@ -1,11 +1,20 @@
 import { useCallback, useState } from 'react';
-import { FileImage, FileText, ImageDown, Layers, Minimize2, ShieldCheck } from 'lucide-react';
+import {
+  FileImage,
+  FileText,
+  ImageDown,
+  Layers,
+  Minimize2,
+  ScanLine,
+  ShieldCheck,
+} from 'lucide-react';
 import { CompressPdfTab } from './components/CompressPdfTab';
 import { CompressImageTab } from './components/CompressImageTab';
 import { ImageToPdfTab } from './components/ImageToPdfTab';
 import { MergePdfTab } from './components/MergePdfTab';
+import { ScannerTab } from './components/ScannerTab';
 
-type ToolTab = 'compress-pdf' | 'compress-image' | 'image-to-pdf' | 'merge';
+type ToolTab = 'compress-pdf' | 'compress-image' | 'scanner' | 'image-to-pdf' | 'merge';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<ToolTab>('compress-pdf');
@@ -41,7 +50,7 @@ export function App() {
             <div>
               <h1 className="brand-title">PDF Studio</h1>
               <p className="brand-subtitle">
-                Kompres PDF · Kompres Gambar · Gambar ke PDF · Gabung PDF
+                Kompres PDF · Kompres Gambar · Scan Dokumen · Gambar ke PDF · Gabung PDF
               </p>
             </div>
           </div>
@@ -60,10 +69,10 @@ export function App() {
             className={`tab-btn ${activeTab === 'compress-pdf' ? 'active' : ''}`}
             onClick={() => setActiveTab('compress-pdf')}
           >
-            <Minimize2 size={20} />
+            <Minimize2 size={19} />
             <span className="tab-meta">
               <span>Kompres PDF</span>
-              <span className="tab-desc">Target ukuran KB/MB</span>
+              <span className="tab-desc">Target KB/MB</span>
             </span>
           </button>
 
@@ -72,10 +81,22 @@ export function App() {
             className={`tab-btn ${activeTab === 'compress-image' ? 'active' : ''}`}
             onClick={() => setActiveTab('compress-image')}
           >
-            <ImageDown size={20} />
+            <ImageDown size={19} />
             <span className="tab-meta">
               <span>Kompres Gambar</span>
-              <span className="tab-desc">Target ukuran KB/MB</span>
+              <span className="tab-desc">Target KB/MB</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className={`tab-btn ${activeTab === 'scanner' ? 'active' : ''}`}
+            onClick={() => setActiveTab('scanner')}
+          >
+            <ScanLine size={19} />
+            <span className="tab-meta">
+              <span>Scan Dokumen</span>
+              <span className="tab-desc">Ala CamScanner</span>
             </span>
           </button>
 
@@ -84,10 +105,10 @@ export function App() {
             className={`tab-btn ${activeTab === 'image-to-pdf' ? 'active' : ''}`}
             onClick={() => setActiveTab('image-to-pdf')}
           >
-            <FileImage size={20} />
+            <FileImage size={19} />
             <span className="tab-meta">
               <span>Gambar ke PDF</span>
-              <span className="tab-desc">JPG, PNG, WebP ke PDF</span>
+              <span className="tab-desc">JPG, PNG, WebP</span>
             </span>
           </button>
 
@@ -96,10 +117,10 @@ export function App() {
             className={`tab-btn ${activeTab === 'merge' ? 'active' : ''}`}
             onClick={() => setActiveTab('merge')}
           >
-            <Layers size={20} />
+            <Layers size={19} />
             <span className="tab-meta">
               <span>Gabung PDF</span>
-              <span className="tab-desc">Satukan banyak PDF</span>
+              <span className="tab-desc">Satukan PDF</span>
             </span>
           </button>
         </nav>
@@ -112,6 +133,9 @@ export function App() {
         </div>
         <div hidden={activeTab !== 'compress-image'}>
           <CompressImageTab onSendToImageToPdf={handleSendToImageToPdf} />
+        </div>
+        <div hidden={activeTab !== 'scanner'}>
+          <ScannerTab onSendToCompress={handleSendToCompressPdf} />
         </div>
         <div hidden={activeTab !== 'image-to-pdf'}>
           <ImageToPdfTab
